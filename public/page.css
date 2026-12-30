@@ -1,0 +1,24 @@
+/* The converted price is drawn from an attribute, so nothing is added to the page's own content. */
+[data-omnicart]::after {
+  content: attr(data-omnicart);
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #fbeee6;
+  color: #8a350a;
+  font: 500 12px/18px 'OmniCart Inter', system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/* Text beside a price, such as the sales count, gives up room to the converted price. */
+[data-omnicart-yield] {
+  min-width: 0 !important;
+  flex-shrink: 1 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "OmniCart – Shopping Assistant for Taobao & Tmall",
+  "short_name": "OmniCart",
+  "version": "1.0.0",
+  "description": "Đổi giá, dịch, so sánh sản phẩm và ghi đơn hàng khi mua trên Taobao và Tmall.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "OmniCart" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "side_panel": { "default_path": "panel.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "sidePanel", "downloads", "alarms"],
+  "host_permissions": [
+    "https://*.taobao.com/*", "https://*.tmall.com/*", "https://*.1688.com/*", "https://*.alicdn.com/*", "https://*.tbcdn.cn/*",
+    "https://translate.googleapis.com/*", "https://open.er-api.com/*"
+  ],
+  "content_scripts": [
+    { "matches": ["https://*.taobao.com/*", "https://*.tmall.com/*"], "js": ["main.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://*.taobao.com/*", "https://*.tmall.com/*", "https://*.1688.com/*"], "exclude_matches": ["https://login.taobao.com/*", "https://login.tmall.com/*", "https://login.1688.com/*"], "js": ["content.js"], "css": ["page.css"], "run_at": "document_start" }
+  ],
+  "web_accessible_resources": [{ "resources": ["fonts/*"], "matches": ["https://*.taobao.com/*", "https://*.tmall.com/*", "https://*.1688.com/*"] }]
+}
